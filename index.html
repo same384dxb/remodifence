@@ -1,0 +1,1322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOCKFORGE | Minecraft Resource Packs</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap');
+
+:root {
+  --bg: #101510;
+  --panel: #19221a;
+  --panel2: #202b21;
+  --green: #65d66d;
+  --green2: #39a84a;
+  --text: #edf4eb;
+  --muted: #98a897;
+  --border: #304032;
+  --red: #ef6565;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -15%, #29472b 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  min-height: 100vh;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: rgba(16,21,16,.9);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+}
+
+.logo {
+  font-family: "Press Start 2P", monospace;
+  font-size: 17px;
+  color: var(--green);
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px 55px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--green);
+  background: #203725;
+  border: 1px solid #375c3d;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 57px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 20px auto 28px;
+  max-width: 570px;
+}
+
+.search-wrap {
+  display: flex;
+  max-width: 600px;
+  margin: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 7px;
+  border-radius: 12px;
+  gap: 8px;
+  transition: .2s;
+}
+
+.search-wrap:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 20px #65d66d20;
+}
+
+.search-wrap input {
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+}
+
+.search-wrap button {
+  background: var(--green2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-weight: 800;
+}
+
+.search-wrap button:hover {
+  background: var(--green);
+  color: #102011;
+}
+
+main {
+  max-width: 1250px;
+  padding: 0 25px;
+  margin: auto;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.toolbar h2 {
+  font-size: 23px;
+  letter-spacing: -.7px;
+}
+
+.toolbar h2 span {
+  color: var(--green);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.filters select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+  color: var(--text);
+  outline: none;
+  max-width: 190px;
+  font-size: 12px;
+}
+
+.filters select:focus {
+  border-color: var(--green);
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.tab {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tab.active {
+  color: var(--green);
+  border-color: var(--green);
+  background: #203725;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 20px;
+}
+
+.pack {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .25s;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.pack:hover {
+  transform: translateY(-5px);
+  border-color: #5da864;
+  box-shadow: 0 12px 30px #0005;
+}
+
+.pack-cover {
+  height: 175px;
+  background: #26352a;
+  position: relative;
+  overflow: hidden;
+}
+
+.pack-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .35s;
+}
+
+.pack:hover .pack-cover img {
+  transform: scale(1.045);
+}
+
+.pack-icon-fallback {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 60px;
+  color: var(--green);
+  background: linear-gradient(135deg,#263e29,#17231a);
+}
+
+.favorite {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 1px solid #ffffff35;
+  background: #101510dd;
+  border-radius: 9px;
+  color: white;
+  width: 37px;
+  height: 37px;
+  font-size: 20px;
+  z-index: 2;
+}
+
+.favorite.saved {
+  color: #ff7777;
+}
+
+.pack-info {
+  padding: 17px;
+}
+
+.pack-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 7px;
+}
+
+.pack-title-row h3 {
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.verified {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.author {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 11px;
+}
+
+.description {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #b1beb0;
+  height: 40px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 13px;
+}
+
+.tag {
+  background: #28392a;
+  color: #a9d9a8;
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+
+.pack-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  gap: 10px;
+}
+
+.downloads {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.details-btn {
+  background: #2d7037;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 9px 13px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.details-btn:hover {
+  background: var(--green);
+  color: #102011;
+}
+
+.status {
+  text-align: center;
+  padding: 65px 15px;
+  color: var(--muted);
+  grid-column: 1/-1;
+}
+
+.spinner {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #344535;
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 15px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.load-more {
+  display: block;
+  margin: 35px auto 65px;
+  padding: 13px 35px;
+  background: var(--panel2);
+  border: 1px solid var(--green2);
+  color: var(--green);
+  border-radius: 9px;
+  font-weight: 800;
+}
+
+.load-more:hover {
+  background: #294a2d;
+}
+
+.load-more:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.guide {
+  border-top: 1px solid var(--border);
+  padding: 55px 0 65px;
+  margin-top: 10px;
+}
+
+.guide h2 {
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.step {
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.step-number {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.step h3 {
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.step p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+footer a {
+  color: var(--green);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 30;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  background: #18221a;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 23px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  right: 17px;
+  top: 15px;
+  background: #29372a;
+  color: white;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+  font-size: 20px;
+}
+
+.modal-header {
+  display: flex;
+  gap: 17px;
+  padding-right: 35px;
+  margin-bottom: 20px;
+}
+
+.modal-header img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #304032;
+}
+
+.modal-header h2 {
+  font-size: 22px;
+  margin: 5px 0;
+}
+
+.modal-header p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.modal-section {
+  margin-top: 22px;
+}
+
+.modal-section h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: var(--green);
+}
+
+.modal-section p {
+  color: #bdcabc;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 8px;
+  max-height: 200px;
+  object-fit: cover;
+  background: var(--panel2);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.action {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.action.download {
+  background: var(--green2);
+  color: white;
+}
+
+.action.modrinth {
+  background: #293b2b;
+  border: 1px solid var(--border);
+  color: var(--green);
+}
+
+.action:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width:900px) {
+  .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 0 18px;
+  }
+  .logo {
+    font-size: 12px;
+  }
+  nav {
+    gap: 12px;
+    font-size: 11px;
+  }
+  .hero {
+    padding: 60px 18px 40px;
+  }
+  main {
+    padding: 0 15px;
+  }
+  .toolbar {
+    align-items: flex-start;
+  }
+  .filters {
+    width: 100%;
+  }
+  .filters select {
+    flex: 1;
+    max-width: none;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .pack-cover {
+    height: 195px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">BLOCK<span>FORGE</span></a>
+  <nav>
+    <a href="#explore">Explore</a>
+    <a href="#guide">Installation</a>
+    <a href="https://modrinth.com/resourcepacks" target="_blank">Modrinth ↗</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">✦ THE RESOURCE PACK HUB</div>
+  <h1>Upgrade your <span>Minecraft.</span></h1>
+  <p>
+    Discover real Minecraft resource packs, customize your visuals
+    and find the perfect texture pack for your world.
+  </p>
+
+  <div class="search-wrap">
+    <input id="search" type="search"
+      placeholder="Search resource packs..."
+      autocomplete="off">
+    <button id="searchBtn">Search</button>
+  </div>
+</section>
+
+<main id="explore">
+
+  <div class="toolbar">
+    <h2>Explore <span>packs.</span></h2>
+
+    <div class="filters">
+      <select id="version">
+        <option value="">All Minecraft versions</option>
+      </select>
+
+      <select id="resolution">
+        <option value="">All resolutions</option>
+        <option value="16x">16x</option>
+        <option value="32x">32x</option>
+        <option value="64x">64x</option>
+        <option value="higher">128x and higher</option>
+      </select>
+
+      <select id="category">
+        <option value="">All categories</option>
+      </select>
+
+      <select id="sort">
+        <option value="downloads">Popular</option>
+        <option value="newest">Newest</option>
+        <option value="updated">Recently updated</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="allTab">All Packs</button>
+    <button class="tab" id="favTab">♥ Favorites</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="status">
+      <div class="spinner"></div>
+      Connecting to Modrinth...
+    </div>
+  </div>
+
+  <button class="load-more hidden" id="loadMore">
+    Load more packs ↓
+  </button>
+
+  <section class="guide" id="guide">
+    <h2>How to install resource packs</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">STEP 01</div>
+        <h3>Download a pack</h3>
+        <p>Find a resource pack you like and click Download.
+        Save the downloaded ZIP file.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">STEP 02</div>
+        <h3>Open Minecraft</h3>
+        <p>Launch Minecraft Java Edition, open Options,
+        then click Resource Packs.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">STEP 03</div>
+        <h3>Install and enjoy</h3>
+        <p>Click Open Pack Folder, move the downloaded ZIP
+        into that folder, then activate it in Minecraft.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  BLOCKFORGE is an independent fan-made project.
+  Not affiliated with Mojang or Microsoft.
+  <br><br>
+  Resource pack information and downloads provided by
+  <a href="https://modrinth.com" target="_blank">Modrinth</a>.
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" id="closeModal">×</button>
+
+    <div id="modalContent">
+      <div class="status">
+        <div class="spinner"></div>
+        Loading pack details...
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const API = "https://api.modrinth.com/v2";
+const PAGE_SIZE = 24;
+
+const $ = id => document.getElementById(id);
+
+let packs = [];
+let offset = 0;
+let totalHits = 0;
+let loading = false;
+let favorites = new Set(
+  JSON.parse(localStorage.getItem("blockforge-favorites") || "[]")
+);
+let favoritesMode = false;
+let selectedPack = null;
+let searchTimer = null;
+
+const grid = $("grid");
+const loadMore = $("loadMore");
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function formatNumber(number) {
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1
+  }).format(number || 0);
+}
+
+function formatDate(date) {
+  if (!date) return "Unknown";
+  return new Date(date).toLocaleDateString();
+}
+
+function showStatus(message, error = false) {
+  grid.innerHTML = `
+    <div class="status">
+      <div style="font-size:35px;margin-bottom:15px">
+        ${error ? "⚠️" : "🌿"}
+      </div>
+      <h3>${escapeHTML(message)}</h3>
+      ${error ? `<p style="margin-top:10px">
+        Check your internet connection and try again.
+      </p><button class="details-btn" style="margin-top:18px"
+      onclick="loadPacks(true)">Retry</button>` : ""}
+    </div>`;
+}
+
+async function apiFetch(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Modrinth returned HTTP " + response.status);
+  }
+
+  return response.json();
+}
+
+function saveFavorites() {
+  localStorage.setItem(
+    "blockforge-favorites",
+    JSON.stringify([...favorites])
+  );
+}
+
+function makeFacets() {
+  const facets = [["project_type:resourcepack"]];
+
+  const version = $("version").value;
+  const category = $("category").value;
+
+  if (version) facets.push(["versions:" + version]);
+  if (category) facets.push(["categories:" + category]);
+
+  return JSON.stringify(facets);
+}
+
+async function loadFilters() {
+  try {
+    const [versions, categories] = await Promise.all([
+      apiFetch(API + "/tag/game_version"),
+      apiFetch(API + "/tag/category")
+    ]);
+
+    const versionSelect = $("version");
+
+    versions
+      .filter(v => v.version_type === "release")
+      .reverse()
+      .forEach(v => {
+        const option = document.createElement("option");
+        option.value = v.version;
+        option.textContent = v.version;
+        versionSelect.appendChild(option);
+      });
+
+    const categorySelect = $("category");
+
+    categories
+      .filter(c =>
+        Array.isArray(c.project_types) &&
+        c.project_types.includes("resourcepack")
+      )
+      .sort((a,b) => a.name.localeCompare(b.name))
+      .forEach(c => {
+        const option = document.createElement("option");
+        option.value = c.name;
+        option.textContent = c.name.replace(/-/g," ");
+        categorySelect.appendChild(option);
+      });
+
+  } catch(error) {
+    console.warn("Could not load filter options:", error);
+  }
+}
+
+async function loadPacks(reset = false) {
+  if (loading) return;
+
+  if (reset) {
+    offset = 0;
+    packs = [];
+    grid.innerHTML = "";
+  }
+
+  if (favoritesMode) {
+    render();
+    return;
+  }
+
+  loading = true;
+  loadMore.disabled = true;
+  loadMore.textContent = "Loading...";
+
+  if (offset === 0) {
+    showStatus("Loading resource packs...");
+  }
+
+  try {
+    const params = new URLSearchParams({
+      query: $("search").value.trim(),
+      facets: makeFacets(),
+      index: $("sort").value,
+      offset: String(offset),
+      limit: String(PAGE_SIZE)
+    });
+
+    const data = await apiFetch(
+      API + "/search?" + params.toString()
+    );
+
+    totalHits = data.total_hits;
+
+    packs = reset ? data.hits : packs.concat(data.hits);
+    offset += data.hits.length;
+
+    render();
+
+  } catch(error) {
+    console.error(error);
+    if (!packs.length) {
+      showStatus("Couldn't connect to Modrinth.", true);
+    } else {
+      loadMore.textContent = "Couldn't load more. Retry";
+    }
+  } finally {
+    loading = false;
+    loadMore.disabled = false;
+    loadMore.textContent = "Load more packs ↓";
+  }
+}
+
+function getResolution(pack) {
+  const tags = pack.categories || [];
+
+  return tags.filter(tag =>
+    /^(16|32|64|128|256|512|1024)x$/i.test(tag)
+  );
+}
+
+function matchesResolution(pack) {
+  const selected = $("resolution").value;
+
+  if (!selected) return true;
+
+  const resolutions = getResolution(pack);
+
+  if (selected === "higher") {
+    return resolutions.some(r => parseInt(r) >= 128);
+  }
+
+  return resolutions.includes(selected);
+}
+
+function render() {
+  let visible = favoritesMode
+    ? packs.filter(p => favorites.has(p.project_id))
+    : packs;
+
+  visible = visible.filter(matchesResolution);
+
+  if (!visible.length) {
+    showStatus(
+      favoritesMode
+        ? "You haven't saved any favorites yet."
+        : "No resource packs found. Try changing your filters."
+    );
+    loadMore.classList.add("hidden");
+    return;
+  }
+
+  grid.innerHTML = visible.map(pack => {
+    const id = escapeHTML(pack.project_id);
+    const icon = pack.icon_url
+      ? `<img src="${escapeHTML(pack.icon_url)}"
+          alt="" loading="lazy"
+          onerror="this.style.display='none';
+          this.nextElementSibling.style.display='grid'">`
+      : "";
+
+    const resolution = getResolution(pack);
+    const versionText = (pack.versions || [])
+      .slice(0,3).join(", ");
+
+    return `
+      <article class="pack" data-id="${id}"
+        onclick="openDetails('${id}')">
+
+        <div class="pack-cover">
+          ${icon}
+          <div class="pack-icon-fallback"
+            style="${pack.icon_url ? "display:none" : ""}">
+            ▦
+          </div>
+          <button class="favorite ${favorites.has(pack.project_id) ? "saved" : ""}"
+            onclick="toggleFavorite(event,'${id}')"
+            title="Toggle favorite">
+            ${favorites.has(pack.project_id) ? "♥" : "♡"}
+          </button>
+        </div>
+
+        <div class="pack-info">
+          <div class="pack-title-row">
+            <h3 title="${escapeHTML(pack.title)}">
+              ${escapeHTML(pack.title)}
+            </h3>
+            <span class="verified">✦</span>
+          </div>
+
+          <div class="author">
+            By ${escapeHTML(pack.author)}
+          </div>
+
+          <p class="description">
+            ${escapeHTML(pack.description)}
+          </p>
+
+          <div class="meta">
+            ${resolution.map(r =>
+              `<span class="tag">${escapeHTML(r)}</span>`
+            ).join("")}
+            <span>MC: ${escapeHTML(versionText || "Various")}</span>
+          </div>
+
+          <div class="pack-bottom">
+            <span class="downloads">
+              ↓ ${formatNumber(pack.downloads)} downloads
+            </span>
+            <button class="details-btn">Details ↗</button>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+
+  if (!favoritesMode && offset < totalHits) {
+    loadMore.classList.remove("hidden");
+  } else {
+    loadMore.classList.add("hidden");
+  }
+}
+
+function toggleFavorite(event,id) {
+  event.stopPropagation();
+
+  if (favorites.has(id)) {
+    favorites.delete(id);
+  } else {
+    favorites.add(id);
+  }
+
+  saveFavorites();
+  render();
+}
+
+async function openDetails(id) {
+  const pack = packs.find(p => p.project_id === id);
+  if (!pack) return;
+
+  selectedPack = pack;
+  $("modal").classList.add("open");
+
+  $("modalContent").innerHTML = `
+    <div class="status">
+      <div class="spinner"></div>
+      Loading real pack information...
+    </div>`;
+
+  try {
+    const [project, versions] = await Promise.all([
+      apiFetch(API + "/project/" + encodeURIComponent(id)),
+      apiFetch(API + "/project/" + encodeURIComponent(id) + "/version")
+    ]);
+
+    if (selectedPack?.project_id !== id) return;
+
+    const gallery = (project.gallery || [])
+      .filter(item => item.url)
+      .slice(0,6);
+
+    const mcVersion = $("version").value;
+
+    const compatible = versions.filter(v =>
+      !mcVersion || (v.game_versions || []).includes(mcVersion)
+    );
+
+    compatible.sort((a,b) =>
+      new Date(b.date_published) - new Date(a.date_published)
+    );
+
+    const latest = compatible[0];
+
+    const body = project.body || project.description || "";
+
+    $("modalContent").innerHTML = `
+      <div class="modal-header">
+        <img src="${escapeHTML(project.icon_url || pack.icon_url || "")}"
+          alt="" onerror="this.style.display='none'">
+        <div>
+          <h2>${escapeHTML(project.title)}</h2>
+          <p>By ${escapeHTML(pack.author)}</p>
+          <p style="margin-top:7px">
+            ↓ ${formatNumber(project.downloads)} downloads
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h3>ABOUT THIS PACK</h3>
+        <p>${escapeHTML(body)}</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>SUPPORTED MINECRAFT VERSIONS</h3>
+        <p>${escapeHTML(
+          (project.game_versions || []).join(", ") ||
+          "Version information unavailable"
+        )}</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>PACK INFORMATION</h3>
+        <p>Created: ${formatDate(project.published)}
+        <br>Last updated: ${formatDate(project.updated)}
+        <br>License: ${escapeHTML(project.license?.name || "Not specified")}
+        <br>Latest version: ${escapeHTML(latest?.version_number || "Not available")}</p>
+      </div>
+
+      ${gallery.length ? `
+        <div class="modal-section">
+          <h3>SCREENSHOTS</h3>
+          <div class="gallery">
+            ${gallery.map(image => `
+              <img src="${escapeHTML(image.url)}"
+                alt="${escapeHTML(image.title || "Pack screenshot")}"
+                loading="lazy">
+            `).join("")}
+          </div>
+        </div>` : ""}
+
+      <div class="modal-actions">
+        <button class="action download"
+          id="modalDownload"
+          ${latest ? "" : "disabled"}
+          onclick="downloadPack('${id}')">
+          ${latest ? "↓ Download latest compatible version" : "No compatible version"}
+        </button>
+
+        <a class="action modrinth"
+          href="https://modrinth.com/resourcepack/${encodeURIComponent(project.slug)}"
+          target="_blank" rel="noopener">
+          View on Modrinth ↗
+        </a>
+      </div>
+
+      <p class="small-note">
+        ${latest
+          ? "Download uses the actual file URL supplied by Modrinth."
+          : "No published version matches your selected Minecraft version. Try another version."}
+      </p>
+    `;
+
+  } catch(error) {
+    console.error(error);
+    $("modalContent").innerHTML = `
+      <div class="status">
+        <h3>Couldn't load pack details.</h3>
+        <p style="margin-top:10px">Please try again.</p>
+        <button class="details-btn"
+          style="margin-top:15px"
+          onclick="openDetails('${id}')">Retry</button>
+      </div>`;
+  }
+}
+
+async function downloadPack(id) {
+  const button = $("modalDownload");
+  if (!button) return;
+
+  button.disabled = true;
+  button.textContent = "Preparing download...";
+
+  try {
+    const mcVersion = $("version").value;
+    const url = API + "/project/" + encodeURIComponent(id) +
+      "/version?" +
+      new URLSearchParams(
+        mcVersion ? {game_versions: JSON.stringify([mcVersion])} : {}
+      );
+
+    const versions = await apiFetch(url);
+
+    versions.sort((a,b) =>
+      new Date(b.date_published) - new Date(a.date_published)
+    );
+
+    const latest = versions[0];
+
+    if (!latest || !latest.files?.length) {
+      throw new Error("No compatible download file exists.");
+    }
+
+    const file =
+      latest.files.find(f => f.primary) || latest.files[0];
+
+    if (!file.url) {
+      throw new Error("Modrinth did not provide a download URL.");
+    }
+
+    const link = document.createElement("a");
+    link.href = file.url;
+    link.download = file.filename || "";
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    button.textContent = "Download started ✓";
+
+  } catch(error) {
+    console.error(error);
+    button.textContent = "Download unavailable - retry";
+    button.disabled = false;
+    alert(error.message || "Could not download this pack.");
+  }
+}
+
+function closeModal() {
+  $("modal").classList.remove("open");
+  selectedPack = null;
+}
+
+$("closeModal").addEventListener("click",closeModal);
+
+$("modal").addEventListener("click",event => {
+  if (event.target === $("modal")) closeModal();
+});
+
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") closeModal();
+});
+
+$("searchBtn").addEventListener("click",() => loadPacks(true));
+
+$("search").addEventListener("keydown",event => {
+  if (event.key === "Enter") loadPacks(true);
+});
+
+$("search").addEventListener("input",() => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => loadPacks(true),350);
+});
+
+["version","category","sort"].forEach(id => {
+  $(id).addEventListener("change",() => loadPacks(true));
+});
+
+$("resolution").addEventListener("change",render);
+
+loadMore.addEventListener("click",() => loadPacks(false));
+
+$("allTab").addEventListener("click",() => {
+  favoritesMode = false;
+  $("allTab").classList.add("active");
+  $("favTab").classList.remove("active");
+  loadPacks(true);
+});
+
+$("favTab").addEventListener("click",() => {
+  favoritesMode = true;
+  $("favTab").classList.add("active");
+  $("allTab").classList.remove("active");
+  render();
+});
+
+async function start() {
+  await loadFilters();
+  await loadPacks(true);
+}
+
+start();
+</script>
+
+</body>
+</html>
