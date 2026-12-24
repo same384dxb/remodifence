@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLOCKFORGE | Minecraft Resource Packs</title>
+<title>REFORMANANCE | Minecraft Resource Packs</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap');
@@ -766,7 +766,7 @@ footer a {
 </main>
 
 <footer>
-  BLOCKFORGE is an independent fan-made project.
+  REFORMANANCE is an independent fan-made project.
   Not affiliated with Mojang or Microsoft.
   <br><br>
   Resource pack information and downloads provided by
@@ -799,7 +799,7 @@ let offset = 0;
 let totalHits = 0;
 let loading = false;
 let favorites = new Set(
-  JSON.parse(localStorage.getItem("blockforge-favorites") || "[]")
+  JSON.parse(localStorage.getItem("REFORMANANCE-favorites") || "[]")
 );
 let favoritesMode = false;
 let selectedPack = null;
@@ -856,7 +856,7 @@ async function apiFetch(url) {
 
 function saveFavorites() {
   localStorage.setItem(
-    "blockforge-favorites",
+    "REFORMANANCE-favorites",
     JSON.stringify([...favorites])
   );
 }
